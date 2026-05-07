@@ -1,7 +1,18 @@
 package org.example;
 
-import java.util.*;
-import java.util.concurrent.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Hashtable;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 public class Main {
 
@@ -34,26 +45,6 @@ public class Main {
         System.out.printf("  SynchronizedMap:   %.3f s%n", syncMapTime);
         System.out.printf("  ConcurrentHashMap: %.3f s%n", cHashMapTime);
     }
-
-//    private static void showRace(Map<String, Integer> map, String label) {
-//        map.put("counter", 0);
-//        int expected = THREADS * ITERATIONS;
-//
-//        ExecutorService pool = Executors.newFixedThreadPool(THREADS);
-//        List<Callable<Void>> tasks = new ArrayList<>();
-//        for (int i = 0; i < THREADS; i++) {
-//            tasks.add(() -> {
-//                for (int j = 0; j < ITERATIONS; j++) {
-//                    Integer v = map.get("counter");           // read
-//                    map.put("counter", (v == null ? 0 : v) + 1); // write — gap here!
-//                }
-//                return null;
-//            });
-//        }
-//
-//        runAll(pool, tasks);
-//        printResult(label, expected, map.getOrDefault("counter", 0));
-//    }
 
     private static void showSafe(Map<String, Integer> map, String label) {
         map.put("counter", 0);
